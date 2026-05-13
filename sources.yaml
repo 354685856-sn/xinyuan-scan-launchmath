@@ -1,0 +1,49 @@
+# 轻量 YAML：只使用 sources 列表，每个字段一行，值不需要引号。
+sources:
+  - id: huggingface
+    name: Hugging Face Blog
+    url: https://huggingface.co/blog/feed.xml
+    type: rss
+    category: model
+    weight: 1.15
+  - id: google_ai
+    name: Google AI Blog
+    url: https://blog.google/technology/ai/rss/
+    type: rss
+    category: product
+    weight: 1.05
+  - id: arxiv_ai
+    name: arXiv cs.AI
+    url: https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=30
+    type: atom
+    category: paper
+    weight: 0.95
+  - id: arxiv_lg
+    name: arXiv cs.LG
+    url: https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&max_results=30
+    type: atom
+    category: paper
+    weight: 0.95
+  - id: hackernews_ai
+    name: Hacker News AI Search
+    url: https://hnrss.org/newest?q=AI
+    type: rss
+    category: community
+    weight: 0.85
+
+scoring:
+  half_life_hours: 72
+  keywords:
+    - model
+    - agent
+    - ai
+    - llm
+    - openai
+    - claude
+    - gemini
+    - codex
+    - benchmark
+    - release
+    - paper
+    - github
+    - open source

@@ -1,0 +1,20 @@
+{
+  "name": "codex-desktop-deepseek-code-worker-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Codex Desktop MCP server that runs Claude Code workers backed by DeepSeek V4.",
+  "bin": {
+    "deepseek-code-worker-mcp": "./src/deepseek_code_worker/server.js"
+  },
+  "scripts": {
+    "start": "node src/deepseek_code_worker/server.js",
+    "doctor": "node src/deepseek_code_worker/doctor.js",
+    "smoke": "node tests/deepseek_code_worker/smoke.js"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": ">=20"
+  }
+}

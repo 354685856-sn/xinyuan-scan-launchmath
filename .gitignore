@@ -1,0 +1,15 @@
+.DS_Store
+build/
+DerivedData/
+*.xcuserdata/
+**/xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+__pycache__/
+*.pyc
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+reports/*.md
+AGENTS.md
+MEMORY.md

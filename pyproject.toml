@@ -1,0 +1,20 @@
+[project]
+name = "xinyuan-scan"
+version = "0.1.0"
+description = "A lightweight AI source scanning, scoring, daily report, and agent skill toolkit."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+  { name = "KISSING LIGHT Lab" }
+]
+
+[project.scripts]
+xinyuan-scan = "xinyuan_scan.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+xinyuan_scan = ["py.typed"]
+

@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LaunchMath Preview</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f7fb;
+      --ink: #151922;
+      --muted: #667085;
+      --line: #d9dee8;
+      --panel: #ffffff;
+      --blue: #2563eb;
+      --green: #138a55;
+      --orange: #c45f12;
+      --red: #cc3b3b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #ffffff 0, var(--bg) 46rem);
+      color: var(--ink);
+      font: 15px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(1180px, 100vw);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .phone {
+      width: 390px;
+      height: 844px;
+      border: 1px solid #1d2430;
+      border-radius: 46px;
+      padding: 14px;
+      background: #0f1218;
+      box-shadow: 0 28px 80px rgba(19, 29, 51, 0.28);
+      position: sticky;
+      top: 24px;
+    }
+
+    .screen {
+      height: 100%;
+      overflow: hidden;
+      border-radius: 34px;
+      background: #f8fafc;
+      border: 1px solid #2d3440;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .status {
+      height: 48px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      padding: 0 24px 8px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .icons {
+      display: flex;
+      gap: 6px;
+      color: #1f2937;
+      font-size: 12px;
+    }
+
+    .content {
+      overflow: auto;
+      padding: 12px 16px 18px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 33px;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .subtitle {
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .recommendation {
+      border-color: rgba(37, 99, 235, 0.28);
+      background: #edf4ff;
+    }
+
+    .rec-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .rec-title {
+      color: var(--blue);
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .mono {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .metric {
+      min-height: 102px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .value {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: 0;
+    }
+
+    .foot {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-top: 1px solid #eef1f6;
+    }
+
+    .row:first-of-type {
+      border-top: 0;
+    }
+
+    .pill {
+      color: var(--blue);
+      background: #eef4ff;
+      border: 1px solid #cbdcff;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-weight: 700;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 46px 1fr 84px;
+      gap: 10px;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .track {
+      height: 10px;
+      border-radius: 999px;
+      background: #e8ecf3;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: inherit;
+    }
+
+    .negative {
+      background: var(--red);
+    }
+
+    .positive {
+      background: var(--green);
+    }
+
+    .tabs {
+      height: 68px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .tab {
+      display: grid;
+      place-items: center;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .tab.active {
+      color: var(--blue);
+    }
+
+    .side {
+      display: grid;
+      gap: 18px;
+    }
+
+    .side h2 {
+      font-size: 22px;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    th,
+    td {
+      padding: 11px 12px;
+      text-align: right;
+      border-bottom: 1px solid #edf0f5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      background: #f9fafc;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      margin: 0;
+      font: 14px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #263142;
+    }
+
+    @media (max-width: 860px) {
+      body {
+        display: block;
+      }
+
+      main {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+
+      .phone {
+        position: static;
+        width: min(390px, calc(100vw - 36px));
+        height: 820px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="phone" aria-label="LaunchMath iPhone preview">
+      <div class="screen">
+        <div class="status">
+          <span>23:42</span>
+          <span class="icons">●●● Wi-Fi ▰</span>
+        </div>
+        <div class="content">
+          <h1>LaunchMath</h1>
+          <p class="subtitle">Price the launch before App Store Connect locks in the wrong bet.</p>
+
+          <section class="card recommendation">
+            <div class="rec-top">
+              <div class="rec-title">Needs work</div>
+              <div class="mono">30 / 88</div>
+            </div>
+            <p>Expected downloads do not recover fixed costs at this price.</p>
+            <p class="foot">Break-even / target downloads</p>
+          </section>
+
+          <section class="grid">
+            <div class="metric">
+              <div class="label">Break even</div>
+              <div class="value mono">30</div>
+              <div class="foot">downloads</div>
+            </div>
+            <div class="metric">
+              <div class="label">3x account goal</div>
+              <div class="value mono">88</div>
+              <div class="foot">downloads</div>
+            </div>
+            <div class="metric">
+              <div class="label">Net per sale</div>
+              <div class="value mono">$3.39</div>
+              <div class="foot">after Apple/refunds</div>
+            </div>
+            <div class="metric">
+              <div class="label">Expected profit</div>
+              <div class="value mono">$2.65</div>
+              <div class="foot">30 downloads</div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Account loop</h2>
+            <div class="row"><strong>1x</strong><span>USD 99 · 30 downloads</span></div>
+            <div class="row"><strong>2x</strong><span>USD 198 · 59 downloads</span></div>
+            <div class="row"><strong>3x</strong><span>USD 297 · 88 downloads</span></div>
+          </section>
+
+          <section class="card">
+            <h2>Assumptions</h2>
+            <div class="row"><span>Paid download price</span><span class="pill">$4.99</span></div>
+            <div class="row"><span>Apple commission</span><strong>30%</strong></div>
+            <div class="row"><span>Refund rate</span><strong>3%</strong></div>
+            <div class="row"><span>Fixed cost</span><strong>$99.00</strong></div>
+            <div class="row"><span>Profit target</span><strong>$198.00</strong></div>
+          </section>
+
+          <section class="card">
+            <h2>Download checkpoints</h2>
+            <div class="bar-row"><strong>5</strong><div class="track"><div class="fill negative" style="width: 28%"></div></div><span class="mono">-$82.06</span></div>
+            <div class="bar-row"><strong>25</strong><div class="track"><div class="fill negative" style="width: 8%"></div></div><span class="mono">-$14.29</span></div>
+            <div class="bar-row"><strong>50</strong><div class="track"><div class="fill positive" style="width: 24%"></div></div><span class="mono">$70.41</span></div>
+            <div class="bar-row"><strong>100</strong><div class="track"><div class="fill positive" style="width: 81%"></div></div><span class="mono">$239.82</span></div>
+          </section>
+        </div>
+        <nav class="tabs">
+          <div class="tab active">↗<span>Plan</span></div>
+          <div class="tab">☷<span>Prices</span></div>
+          <div class="tab">◫<span>Store</span></div>
+        </nav>
+      </div>
+    </section>
+
+    <section class="side">
+      <section class="card">
+        <h2>Price ladder</h2>
+        <table class="table">
+          <thead>
+            <tr><th>Price</th><th>Net</th><th>Break-even</th><th>3x goal</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>$0.99</td><td>$0.67</td><td>148</td><td>442</td></tr>
+            <tr><td>$1.99</td><td>$1.35</td><td>74</td><td>220</td></tr>
+            <tr><td>$2.99</td><td>$2.03</td><td>49</td><td>147</td></tr>
+            <tr><td>$3.99</td><td>$2.71</td><td>37</td><td>110</td></tr>
+            <tr><td>$4.99</td><td>$3.39</td><td>30</td><td>88</td></tr>
+            <tr><td>$9.99</td><td>$6.78</td><td>15</td><td>44</td></tr>
+            <tr><td>$19.99</td><td>$13.57</td><td>8</td><td>22</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Launch memo</h2>
+        <pre>Price: $4.99
+Net per download: $3.39
+Break-even downloads: 30
+3x account goal downloads: 88</pre>
+      </section>
+
+      <section class="card">
+        <h2>What this proves before spending USD 99</h2>
+        <p>This preview reflects the current local SwiftUI product: an offline paid-app break-even planner. The Apple Developer Program fee is only needed later for signing, TestFlight, App Store upload, and paid sales.</p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
